@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<!-- The whole website is Arabic only: lang="ar" and dir="rtl" -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SkinMatch - متجر الجمال والعناية بالبشرة">
+  <title>SkinMatch | سكين ماتش</title>
+  <!-- Arabic fonts: Amiri for headings, Tajawal for normal text -->
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== Top thin bar ========== -->
+  <div class="top-bar">مشروع جامعي تجريبي — الأسعار وعمليات الدفع للعرض فقط</div>
+
+  <!-- ========== Header ========== -->
+  <header class="header">
+    <div class="nav">
+      <!-- Logo: file logo.png must be next to index.html -->
+      <a href="#home" class="logo">
+        <img src="logo.png" alt="شعار SkinMatch"
+             onerror="this.style.display='none'; document.getElementById('logoText').style.display='inline';">
+        <span id="logoText" class="logo-text" style="display:none;">SkinMatch</span>
+      </a>
+
+      <!-- Menu links -->
+      <nav class="links">
+        <a href="#home">الرئيسية</a>
+        <a href="#shop" onclick="showCategory('all')">المتجر</a>
+        <a href="#shop" onclick="showCategory('skincare')">العناية بالبشرة</a>
+        <a href="#" id="skinMenuBtn" onclick="toggleSkinMenu(event); return false;">أنواع البشرة ▾</a>
+        <a href="#shop" onclick="showCategory('makeup')">المكياج</a>
+        <a href="#analysis">تحليل البشرة</a>
+        <a href="#" onclick="openWishlist(); return false;">المفضلة</a>
+        <a href="#" onclick="openCart(); return false;">سلة المشتريات</a>
+      </nav>
+
+      <!-- Icons: search, wishlist, cart -->
+      <div class="nav-icons">
+        <button class="icon-btn" onclick="toggleSearch()" title="بحث">⌕</button>
+        <button class="icon-btn" onclick="openWishlist()" title="المفضلة">♡<span class="count" id="wishCount">0</span></button>
+        <button class="icon-btn" onclick="openCart()" title="السلة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="count" id="cartCount">0</span></button>
+      </div>
+    </div>
+
+    <!-- Skin types dropdown (opens when "أنواع البشرة" is pressed) -->
+    <div class="skin-menu" id="skinMenu">
+      <a href="#shop" data-skin="oily" onclick="showSkin('oily')">البشرة الدهنية</a>
+      <a href="#shop" data-skin="dry" onclick="showSkin('dry')">البشرة الجافة</a>
+      <a href="#shop" data-skin="normal" onclick="showSkin('normal')">البشرة العادية</a>
+      <a href="#shop" data-skin="combo" onclick="showSkin('combo')">البشرة المختلطة</a>
+      <a href="#shop" data-skin="sensitive" onclick="showSkin('sensitive')">البشرة الحساسة</a>
+    </div>
+
+    <!-- Search bar (hidden until the search icon is pressed) -->
+    <div class="search-row" id="searchRow">
+      <input type="text" id="searchInput" class="search-box" placeholder="ابحثي عن منتج أو ماركة..." oninput="searchFromTop()">
+    </div>
+  </header>
+
+  <!-- ========== Hero ========== -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="eyebrow">عناية راقية . جمال واعٍ</span>
+      <h1>بشرتك،<br><em>توأمك المثالي</em></h1>
+      <div class="hero-line"></div>
+      <p>أهلاً بكِ في SkinMatch. منتجات عناية ومكياج من أشهر الماركات، مع روتين يناسب نوع بشرتك.</p>
+      <a href="#shop" class="dark-btn" onclick="showCategory('all')">تسوقي الآن</a>
+    </div>
+  </section>
+
+  <!-- ========== Features strip ========== -->
+  <section class="features">
+    <div class="feature"><div class="f-icon">❀</div><b>مكونات نقية</b><span>مختارة بعناية دائماً</span></div>
+    <div class="feature"><div class="f-icon">✧</div><b>تركيبات موثوقة</b><span>نتائج تلاحظينها</span></div>
+    <div class="feature"><div class="f-icon">♡</div><b>تناسب بشرتك</b><span>اكتشفي نوع بشرتك</span></div>
+    <div class="feature"><div class="f-icon">✿</div><b>جمال مستدام</b><span>خيارات واعية لك وللكوكب</span></div>
+  </section>
+
+  <main>
+
+    <!-- ========== Featured products ========== -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">اختيارات خاصة</span>
+          <h2>منتجات مميزة</h2>
+        </div>
+        <a href="#shop" class="view-all" onclick="showCategory('all')">عرض الكل</a>
+      </div>
+      <div class="grid" id="featuredGrid"></div>
+    </section>
+
+    <!-- ========== Best sellers ========== -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">الأكثر مبيعاً</span>
+          <h2>أساسيات لبشرة مشرقة</h2>
+        </div>
+        <a href="#shop" class="view-all" onclick="showCategory('all')">عرض الكل</a>
+      </div>
+      <div class="grid" id="bestGrid"></div>
+    </section>
+
+    <!-- ========== Brands ========== -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">اضغطي على الماركة لعرض منتجاتها</span>
+          <h2>ماركات الجمال الشهيرة</h2>
+        </div>
+      </div>
+      <div class="brands" id="brandsBox"></div>
+    </section>
+
+    <!-- ========== Special offers ========== -->
+    <section class="section offers">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">لفترة محدودة</span>
+          <h2>عروض خاصة</h2>
+        </div>
+      </div>
+      <div class="grid" id="offersGrid"></div>
+    </section>
+
+    <!-- ========== Shop (all products + filters) ========== -->
+    <section class="section" id="shop">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow" id="resultsText"></span>
+          <h2>تسوقي منتجاتنا</h2>
+        </div>
+      </div>
+
+      <div class="filters">
+        <select id="categoryFilter" onchange="applyFilters()">
+          <option value="all">كل الأقسام</option>
+          <option value="skincare">العناية بالبشرة</option>
+          <option value="makeup">المكياج</option>
+          <option value="hairbody">الشعر والجسم</option>
+        </select>
+        <select id="brandFilter" onchange="applyFilters()"></select>
+        <select id="typeFilter" onchange="applyFilters()"></select>
+        <select id="priceFilter" onchange="applyFilters()">
+          <option value="all">كل الأسعار</option>
+          <option value="1">أقل من 60 ر.س</option>
+          <option value="2">من 60 إلى 100 ر.س</option>
+          <option value="3">أكثر من 100 ر.س</option>
+        </select>
+        <button class="line-btn small" onclick="resetFilters()">مسح الفلاتر</button>
+      </div>
+
+      <div class="grid" id="shopGrid"></div>
+    </section>
+
+    <!-- ========== Skin analysis ========== -->
+    <section class="section analysis" id="analysis">
+      <div class="section-head center">
+        <div>
+          <span class="eyebrow">خطوات بسيطة لاقتراح روتين مناسب</span>
+          <h2>اكتشفي بشرتك</h2>
+        </div>
+      </div>
+
+      <div class="notice">
+        تنبيه: هذه النتائج اقتراحات تعليمية وليست تشخيصاً طبياً. لا يوجد نموذج ذكاء اصطناعي حقيقي يحلل الصورة،
+        لذلك يعتمد التحليل على إجاباتك عن الأسئلة. الصورة (إن اخترتِ إضافتها) تبقى على جهازك فقط ولا يتم رفعها أو حفظها.
+      </div>
+
+      <button class="dark-btn" id="startBtn" onclick="startAnalysis()">ابدئي تحليل البشرة</button>
+
+      <div id="analysisBox" class="analysis-box" style="display:none;">
+
+        <div class="step">
+          <h3>الخطوة 1: أضيفي صورة (اختياري)</h3>
+          <div class="photo-buttons">
+            <button class="line-btn small" onclick="openCamera()">استخدام الكاميرا الأمامية</button>
+            <label class="line-btn small upload-label">رفع صورة
+              <input type="file" accept="image/*" id="photoFile" onchange="showUploadedPhoto(event)" style="display:none;">
+            </label>
+          </div>
+          <video id="cameraVideo" autoplay playsinline style="display:none;"></video>
+          <button class="dark-btn small" id="captureBtn" onclick="capturePhoto()" style="display:none;">التقاط الصورة</button>
+          <canvas id="photoCanvas" style="display:none;"></canvas>
+          <img id="photoPreview" class="photo-preview" alt="معاينة الصورة" style="display:none;">
+        </div>
+
+        <div class="step">
+          <h3>الخطوة 2: أجيبي عن الأسئلة</h3>
+          <div id="questionsBox"></div>
+        </div>
+
+        <button class="dark-btn" onclick="analyzeSkin()">حلّلي بشرتي</button>
+      </div>
+
+      <div id="resultBox" class="result-box" style="display:none;"></div>
+    </section>
+
+  </main>
+
+  <!-- ========== Newsletter banner ========== -->
+  <section class="newsletter">
+    <div class="newsletter-content">
+      <h2>النشرة البريدية</h2>
+      <p>احصلي على خصم 10% على أول طلب عند الاشتراك في نشرتنا.</p>
+      <div class="line-input">
+        <input type="email" id="newsEmail" placeholder="بريدك الإلكتروني">
+        <button onclick="subscribe('newsEmail')">←</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== Footer ========== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="#home">الرئيسية</a>
+        <a href="#shop" onclick="showCategory('all')">المتجر</a>
+        <a href="#shop" onclick="showCategory('skincare')">العناية بالبشرة</a>
+        <a href="#shop" onclick="showCategory('makeup')">المكياج</a>
+        <a href="#analysis">تحليل البشرة</a>
+      </div>
+      <div class="footer-col center">
+        <img src="logo.png" alt="شعار SkinMatch" class="footer-logo"
+             onerror="this.style.display='none'; document.getElementById('footerLogoText').style.display='block';">
+        <div id="footerLogoText" class="logo-text" style="display:none;">SkinMatch</div>
+        <p>متجر جمال أنيق يساعدك على اختيار ما يناسب بشرتك.</p>
+        <div class="social">
+          <a href="#" onclick="showToast('رابط تجريبي'); return false;">انستقرام</a>
+          <a href="#" onclick="showToast('رابط تجريبي'); return false;">تيك توك</a>
+          <a href="#" onclick="showToast('رابط تجريبي'); return false;">سناب شات</a>
+          <a href="#" onclick="showToast('رابط تجريبي'); return false;">إكس</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>اشتركي</h4>
+        <div class="line-input dark">
+          <input type="email" id="footerEmail" placeholder="بريدك الإلكتروني">
+          <button onclick="subscribe('footerEmail')">←</button>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <a href="#" onclick="showToast('صفحة تجريبية'); return false;">سياسة الخصوصية</a>
+      <a href="#" onclick="showToast('صفحة تجريبية'); return false;">سياسة ملفات الارتباط</a>
+    </div>
+    <div class="copyright">© 2026 SkinMatch — جميع الحقوق محفوظة. مشروع جامعي تجريبي، والعلامات التجارية المذكورة للعرض فقط.</div>
+  </footer>
+
+  <!-- ========== Popup window (cart / wishlist / details) ========== -->
+  <div class="overlay" id="overlay" onclick="closeOverlayFromBackground(event)">
+    <div class="popup">
+      <div class="popup-head">
+        <h2 id="popupTitle"></h2>
+        <button class="close-btn" onclick="closeOverlay()">×</button>
+      </div>
+      <div id="popupContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
